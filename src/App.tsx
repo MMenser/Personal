@@ -23,15 +23,15 @@ interface TaglineItem {
 
 // Project tag colors, matching the skill rows above. A tag like "embedded & fullstack"
 // colors each side of the "&" separately; tags not listed here stay gray.
-const TAG_COLORS: Record<string, string> = {
-  "embedded": "#C4261D",
-  "fullstack": "#2F6F2E",
-  "mobile": "#2F6F2E",
-  "iOS": "#2F6F2E",
-  "machine learning": "#7E22CE",
-  "networking": "#C2410C",
-  "desktop": "#0369A1",
-};
+// const TAG_COLORS: Record<string, string> = {
+//   "embedded": "#C4261D",
+//   "fullstack": "#2F6F2E",
+//   "mobile": "#2F6F2E",
+//   "iOS": "#2F6F2E",
+//   "machine learning": "#7E22CE",
+//   "networking": "#C2410C",
+//   "desktop": "#0369A1",
+// };
 
 const projectsUsing = (item: TaglineItem) => {
   const names = (item.tech ?? [item.text]).map(n => n.toLowerCase());
@@ -85,12 +85,12 @@ const tagline: TaglineItem[][] = [
   ],
 ];
 
-const skills = [
-  { label: "Languages", items: ["C/C++", "Python", "C#", "TypeScript"] },
-  { label: "Frameworks", items: ["React", "React Native", "Node.js", "Express", "Flask"] },
-  { label: "Technologies", items: ["EC2", "S3", "Nginx", "UART", "I2C", "SPI"] },
-  { label: "Databases", items: ["PostgreSQL"] },
-];
+// const skills = [
+//   { label: "Languages", items: ["C/C++", "Python", "C#", "TypeScript"] },
+//   { label: "Frameworks", items: ["React", "React Native", "Node.js", "Express", "Flask"] },
+//   { label: "Technologies", items: ["EC2", "S3", "Nginx", "UART", "I2C", "SPI"] },
+//   { label: "Databases", items: ["PostgreSQL"] },
+// ];
 
 const App: React.FC = () => {
   const project = useProjectRoute();

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { formatDateRange, type Project } from "./projects";
+import { type Project } from "./projects";
 import { projectHref } from "./route";
 
 interface Props {
