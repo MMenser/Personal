@@ -3,3 +3,5 @@ goals rows - list the goals and their deadlines. can be short and long term
 send love button - tracks how many people have sent love
 
 concerts 
+
+npm run build && cp -r dist/. /var/www/personal/

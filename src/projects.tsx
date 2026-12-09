@@ -87,7 +87,7 @@ const projects: Project[] = [
   },
   {
     id: "capstone",
-    title: "iOS app for a beer brewing company",
+    title: "ios app for a beer brewing company",
     startDate: "2025-01",
     endDate: "2025-12",
     demo: "https://youtu.be/GN8Ow6xQoPU",

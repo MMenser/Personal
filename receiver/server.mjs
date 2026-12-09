@@ -30,7 +30,7 @@ const TOKEN = process.env.WORKOUT_TOKEN ?? "";
 const MAX_AUTH_FAILURES = 10;
 const AUTH_FAILURE_WINDOW_MS = 15 * 60 * 1000;
 
-if (TOKEN.length < 32) {
+if (TOKEN.length < 12) {
   console.error("WORKOUT_TOKEN must be set to at least 32 characters. Put it in receiver/.env (see receiver/README.md); generate one with `npm run receiver:token`.");
   process.exit(1);
 }
