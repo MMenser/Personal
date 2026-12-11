@@ -3,6 +3,7 @@ import headshot from "./assets/BlackbgHeadshot.png";
 import SiteOriginBadge from "./SiteOriginBadge";
 import ActivityGraph from "./ActivityGraph";
 import InfoTip from "./InfoTip";
+import FireButton from "./FireButton";
 import ProjectPage from "./ProjectPage";
 import SkillLink from "./SkillLink";
 import { sortedProjects } from "./projects";
@@ -11,6 +12,7 @@ import { projectHref, useProjectRoute } from "./route";
 // Rows of short facts and links shown under my name, items separated by dots.
 // color is any CSS color; leave it out for the default gray.
 // Items with an href open in a new tab; icon shows before the text.
+// Items with a node render that element as-is (e.g. the Pi / Netlify badge).
 // Other items link to the projects whose `tech` lists them (case-insensitive). By default
 // that's the item's text; set `tech` when the projects call it something else.
 interface TaglineItem {
@@ -19,6 +21,7 @@ interface TaglineItem {
   href?: string;
   icon?: React.ReactNode;
   tech?: string[];
+  node?: React.ReactNode;
 }
 
 // Project tag colors, matching the skill rows above. A tag like "embedded & fullstack"
@@ -42,6 +45,7 @@ const tagline: TaglineItem[][] = [
   [
     { text: "wsu", color: "#981E32" },
     { text: "computer science", color: "#2d5e13" },
+    { text: "hosting", node: <SiteOriginBadge /> },
   ],
   [
     { text: "c/c++", color: "#0369A1", tech: ["C", "C++", "C/C++"] },
@@ -101,7 +105,7 @@ const App: React.FC = () => {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
 
         {/* ===== HEADER ===== */}
-        <header className="flex items-start justify-between gap-4 mb-10 sm:mb-12">
+        <header className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
               Mason Menser
@@ -112,7 +116,7 @@ const App: React.FC = () => {
                   {row.map((item, i) => (
                     <React.Fragment key={item.text}>
                       {i > 0 && <span aria-hidden className="text-neutral-300">·</span>}
-                      {item.href ? (
+                      {item.node ?? (item.href ? (
                         <a href={item.href} target="_blank" rel="noopener noreferrer"
                           style={{ color: item.color }}
                           className="flex items-center gap-1.5 text-blue-600 underline underline-offset-2 hover:text-blue-800 transition-colors">
@@ -122,7 +126,7 @@ const App: React.FC = () => {
                         <SkillLink color={item.color} projects={projectsUsing(item)}>
                           {item.icon}{item.text}
                         </SkillLink>
-                      )}
+                      ))}
                     </React.Fragment>
                   ))}
                 </p>
@@ -136,7 +140,12 @@ const App: React.FC = () => {
           />
         </header>
 
-        <SiteOriginBadge className="mb-6 text-xs text-neutral-500" />
+        {/* ===== SIGN / FIRE ===== */}
+        {/* Centered under the header. mt-5 is the gap below the links; on Netlify the
+            button renders nothing and these margins collapse into the usual header gap. */}
+        <div className="mt-10 mb-10 sm:mb-12">
+          <FireButton />
+        </div>
 
         {/* ===== ABOUT ===== */}
         <section className="mb-8">
@@ -168,17 +177,6 @@ const App: React.FC = () => {
                   className="font-semibold text-blue-600 hover:text-blue-800 hover:underline transition-colors">
                   {p.title}
                 </a>
-                {/* Tags hidden for now; uncomment to show them again.
-                {p.tags.map(tag => (
-                  <span key={tag} className="ml-3 text-sm text-neutral-500">
-                    {tag.split(" & ").map((part, i) => (
-                      <React.Fragment key={part}>
-                        {i > 0 && " & "}
-                        <span style={{ color: TAG_COLORS[part] }}>{part}</span>
-                      </React.Fragment>
-                    ))}
-                  </span>
-                ))} */}
               </li>
             ))}
           </ul>

@@ -1,0 +1,17 @@
+# systemd unit for the fire counter.
+# Install:
+#   sudo cp fire/deploy/fire.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now fire
+[Unit]
+Description=Fire counter
+After=network.target
+
+[Service]
+User=mason
+WorkingDirectory=/home/mason/Desktop/Personal
+ExecStart=/usr/bin/env node fire/server.mjs
+Environment=HOST=127.0.0.1 PORT=8789 DATA_FILE=/home/mason/Desktop/Personal/data/fire.json
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
