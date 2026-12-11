@@ -27,9 +27,9 @@ const SiteOriginBadge = () => (
   >
     <span style={{ color: "#FF1493" }}>hosted by</span>{" "}
     {/* Raspberry Pi red, and Netlify teal darkened to read on white */}
-    <span className={onPi ? ACTIVE : INACTIVE} style={onPi ? { color: "#C51A4A" } : undefined}>Pi</span>
+    <span className={onPi ? ACTIVE : INACTIVE} style={onPi ? { color: "#FF1493" } : undefined}>Pi</span>
     {"  "}
-    <span className={onPi ? INACTIVE : ACTIVE} style={onPi ? undefined : { color: "#00857A" }}>Netlify</span>
+    <span className={onPi ? INACTIVE : ACTIVE} style={onPi ? undefined : { color: "#FF1493" }}>Netlify</span>
   </InfoTip>
 );
 
